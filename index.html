@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-size="lg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thi thử Lịch sử Đảng Cộng sản Việt Nam</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button" title="Về trang chủ">
+        <span class="brand-icon" aria-hidden="true">★</span>
+        <span class="brand-text">
+          <span class="brand-title" id="appTitle">Thi thử Lịch sử Đảng Cộng sản Việt Nam</span>
+          <span class="brand-sub" id="appSubtitle">Ngân hàng 300 câu chuẩn · Đề 40 câu lộn xộn</span>
+        </span>
+      </button>
+
+      <nav class="nav" id="mainNav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="home" type="button">Đề 40 câu</button>
+        <button class="nav-btn" data-view="custom" type="button">Tùy chỉnh &amp; Lịch sử</button>
+        <button class="nav-btn" data-view="lookup" type="button">Tra cứu <span id="navCount">300</span> câu</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button class="tool-btn" id="refToggleBtn" type="button" title="Mở/đóng tab đối chiếu ngân hàng câu hỏi">◫ Đối chiếu</button>
+        <div class="size-stepper" role="group" aria-label="Cỡ chữ">
+          <button id="sizeDown" type="button" title="Giảm cỡ chữ">A−</button>
+          <span id="sizeLabel">Lớn</span>
+          <button id="sizeUp" type="button" title="Tăng cỡ chữ">A+</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button" title="Đổi giao diện Sáng / Tối">☾</button>
+        <button class="tool-btn" id="settingsBtn" type="button">⚙ Tiến độ</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-shell" id="workspaceShell">
+    <main class="container" id="appRoot"></main>
+
+    <aside class="ref-panel hidden" id="refPanel" aria-label="Tab đối chiếu ngân hàng câu hỏi">
+      <div class="ref-panel-head">
+        <div>
+          <strong>Ngân hàng đối chiếu</strong>
+          <span class="ref-panel-sub" id="refPanelSub">300 câu gốc từ PDF</span>
+        </div>
+        <button class="icon-btn" id="refCloseBtn" type="button" title="Đóng tab đối chiếu">✕</button>
+      </div>
+      <div class="ref-panel-search">
+        <input class="input" id="refSearchInput" type="search" placeholder="Tìm nhanh mã #12 hoặc từ khóa không dấu..." />
+        <div class="pills-row" style="margin:0.5rem 0 0;">
+          <button type="button" class="pill active" data-reffilter="all">Tất cả</button>
+          <button type="button" class="pill" data-reffilter="wrong">Đang sai</button>
+          <button type="button" class="pill" data-reffilter="bookmark">Đánh dấu ★</button>
+        </div>
+      </div>
+      <div class="ref-panel-body" id="refPanelBody"></div>
+    </aside>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
